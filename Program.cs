@@ -24,9 +24,20 @@ builder.Services.AddScoped<TokenService>();
 builder.Services.AddScoped<PasswordService>();
 builder.Services.AddScoped<LoginService>();
 
-// Configurar autenticação JWT
-var chaveJwt = "CHAVE_DE_TESTE_EXOAPI_2026_TROCAR_POR_UMA_CHAVE_SEGURA";
+var chaveJwt = builder.Configuration["Jwt:Key"];
 
+if (string.IsNullOrWhiteSpace(chaveJwt))
+{
+    throw new InvalidOperationException("A chave JWT não foi configurada.");
+}
+
+// Configurar autenticação JWT
+chaveJwt = builder.Configuration["Jwt:Key"];
+
+if (string.IsNullOrWhiteSpace(chaveJwt))
+{
+    throw new InvalidOperationException("A chave JWT não foi configurada.");
+}
 builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
     .AddJwtBearer(options =>
     {
